@@ -1,0 +1,91 @@
+{
+ "experiment": "001_unrate_spline6",
+ "verdicts": {
+  "prime": {
+   "verdict": "REJECT",
+   "rmse": 0.44665168958047863,
+   "champion_rmse": 0.12132808215775584,
+   "delta_pct": 268.13545688435386,
+   "dm_pvalue": 0.9131779256784075,
+   "gates": {
+    "ect_ok": true,
+    "ect_detail": "coef=-0.2309, p=0.0000",
+    "sign_ok": true,
+    "sign_failures": [],
+    "pass": true
+   },
+   "reasons": [
+    "rmse 0.4467 >= champion 0.1213 on 29 common origins"
+   ]
+  },
+  "nearprime": {
+   "verdict": "REJECT",
+   "rmse": 0.8310771577471496,
+   "champion_rmse": 0.6544755273259987,
+   "delta_pct": 26.983687402750583,
+   "dm_pvalue": 0.9015424844546701,
+   "gates": {
+    "ect_ok": true,
+    "ect_detail": "coef=-0.1505, p=0.0000",
+    "sign_ok": true,
+    "sign_failures": [],
+    "pass": true
+   },
+   "reasons": [
+    "rmse 0.8311 >= champion 0.6545 on 29 common origins"
+   ]
+  },
+  "subprime": {
+   "verdict": "REJECT",
+   "rmse": 1.03833095790775,
+   "champion_rmse": 1.0094750215509682,
+   "delta_pct": 2.8585091994101224,
+   "dm_pvalue": 0.5491703236493732,
+   "gates": {
+    "ect_ok": true,
+    "ect_detail": "coef=-0.1244, p=0.0000",
+    "sign_ok": true,
+    "sign_failures": [],
+    "pass": true
+   },
+   "reasons": [
+    "rmse 1.0383 >= champion 1.0095 on 29 common origins"
+   ]
+  }
+ },
+ "monotonicity": {
+  "ok": true,
+  "checks": [
+   {
+    "feature": "unrate_above6",
+    "ok": true,
+    "betas": {
+     "prime": 0.0908,
+     "nearprime": 0.2939,
+     "subprime": 0.638
+    },
+    "expected_order": "prime <= nearprime <= subprime"
+   },
+   {
+    "feature": "unrate_below6",
+    "ok": true,
+    "betas": {
+     "prime": 0.0633,
+     "nearprime": 0.2308,
+     "subprime": 0.2847
+    },
+    "expected_order": "prime <= nearprime <= subprime"
+   },
+   {
+    "feature": "bbb_spread",
+    "ok": true,
+    "betas": {
+     "prime": 0.3022,
+     "nearprime": 0.5017,
+     "subprime": 0.9318
+    },
+    "expected_order": "prime <= nearprime <= subprime"
+   }
+  ]
+ }
+}

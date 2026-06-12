@@ -1,0 +1,16 @@
+experiment,segment,change_type,driver,title,rmse,champion_rmse,delta_pct,ect_ok,sign_ok,monotonic_ok,dm_pvalue,verdict,reasons,report
+000_champion,prime,baseline,,Champion baseline — linear levels,0.1213,,,True,True,True,,PROMOTE,initial champion,experiments/000_champion/report.html
+000_champion,nearprime,baseline,,Champion baseline — linear levels,0.6545,,,True,True,True,,PROMOTE,initial champion,experiments/000_champion/report.html
+000_champion,subprime,baseline,,Champion baseline — linear levels,1.0095,,,True,True,True,,PROMOTE,initial champion,experiments/000_champion/report.html
+001_unrate_spline6,prime,spline,unrate,Unemployment spline with knot at 6%,0.4467,0.1213,+268.14,True,True,True,0.913,REJECT,rmse 0.4467 >= champion 0.1213 on 29 common origins,experiments/001_unrate_spline6/report.html
+001_unrate_spline6,nearprime,spline,unrate,Unemployment spline with knot at 6%,0.8311,0.6545,+26.98,True,True,True,0.902,REJECT,rmse 0.8311 >= champion 0.6545 on 29 common origins,experiments/001_unrate_spline6/report.html
+001_unrate_spline6,subprime,spline,unrate,Unemployment spline with knot at 6%,1.0383,1.0095,+2.86,True,True,True,0.549,REJECT,rmse 1.0383 >= champion 1.0095 on 29 common origins,experiments/001_unrate_spline6/report.html
+002_wrong_sign_test,prime,swap,unrate,VERIFICATION ONLY — deliberately wrong expected sign,0.1213,0.1213,+0.00,True,False,True,,REJECT,"wrong sign — unrate: expected -, estimated +0.0884",experiments/002_wrong_sign_test/report.html
+002_wrong_sign_test,nearprime,swap,unrate,VERIFICATION ONLY — deliberately wrong expected sign,0.6545,0.6545,+0.00,True,False,True,,REJECT,"wrong sign — unrate: expected -, estimated +0.2734",experiments/002_wrong_sign_test/report.html
+002_wrong_sign_test,subprime,swap,unrate,VERIFICATION ONLY — deliberately wrong expected sign,1.0095,1.0095,+0.00,True,False,True,,REJECT,"wrong sign — unrate: expected -, estimated +0.5401",experiments/002_wrong_sign_test/report.html
+003_covid_dummy,prime,dummy,,COVID-19 policy-distortion dummy (2020-03..2020-12),0.1352,0.1213,+11.41,True,True,True,0.878,REJECT,rmse 0.1352 >= champion 0.1213 on 29 common origins,experiments/003_covid_dummy/report.html
+003_covid_dummy,nearprime,dummy,,COVID-19 policy-distortion dummy (2020-03..2020-12),0.7369,0.6545,+12.59,True,True,True,0.862,REJECT,rmse 0.7369 >= champion 0.6545 on 29 common origins,experiments/003_covid_dummy/report.html
+003_covid_dummy,subprime,dummy,,COVID-19 policy-distortion dummy (2020-03..2020-12),1.0255,1.0095,+1.58,True,True,True,0.856,REJECT,rmse 1.0255 >= champion 1.0095 on 29 common origins,experiments/003_covid_dummy/report.html
+004_unrate_ma6,prime,ma,unrate,6-month moving average of unemployment,0.2326,0.1227,+89.53,True,True,True,0.941,REJECT,rmse 0.2326 >= champion 0.1227 on 27 common origins,experiments/004_unrate_ma6/report.html
+004_unrate_ma6,nearprime,ma,unrate,6-month moving average of unemployment,0.8287,0.6675,+24.15,True,True,True,0.744,REJECT,rmse 0.8287 >= champion 0.6675 on 27 common origins,experiments/004_unrate_ma6/report.html
+004_unrate_ma6,subprime,ma,unrate,6-month moving average of unemployment,0.6096,1.0455,-41.69,True,True,True,0.113,PROMOTE,rmse 0.6096 < champion 1.0455 on 27 common origins (DM p=0.113),experiments/004_unrate_ma6/report.html

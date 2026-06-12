@@ -1,0 +1,29 @@
+id: 004_unrate_ma6
+title: 6-month moving average of unemployment
+rationale: |
+  Subprime lenders reprice to sustained labor-market deterioration, not month-to-month
+  noise: loss forecasts and pricing committees react to the trend in unemployment over
+  recent quarters. A 6-month moving average filters transitory spikes (notably the 2020
+  temporary-layoff distortion) so the long-run pass-through is estimated on the persistent
+  component of labor-market risk. Fully explainable: same driver, smoothed.
+change: 're-engineer unrate: level -> 6-month moving average'
+change_type: ma
+driver_changed: unrate
+parent: 000_champion
+features:
+- name: t2y
+  driver: t2y
+  transform: level
+  params: {}
+  expected_sign: '+'
+- name: unrate_ma6
+  driver: unrate
+  transform: ma
+  params: {window: 6}
+  expected_sign: '+'
+- name: bbb_spread
+  driver: bbb_spread
+  transform: level
+  params: {}
+  expected_sign: '+'
+dummies: []

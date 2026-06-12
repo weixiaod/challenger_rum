@@ -1,0 +1,27 @@
+id: 002_wrong_sign_test
+title: VERIFICATION ONLY — deliberately wrong expected sign
+rationale: |
+  Verification fixture for the sign gate: claims unemployment should LOWER auto loan APR,
+  which contradicts both economics and the data. The estimated long-run coefficient will be
+  positive, so this spec must be auto-rejected on the sign check in every segment.
+change: 'flip expected sign on unrate to "-" (gate test)'
+change_type: swap
+driver_changed: unrate
+parent: 000_champion
+features:
+- name: t2y
+  driver: t2y
+  transform: level
+  params: {}
+  expected_sign: '+'
+- name: unrate
+  driver: unrate
+  transform: level
+  params: {}
+  expected_sign: '-'
+- name: bbb_spread
+  driver: bbb_spread
+  transform: level
+  params: {}
+  expected_sign: '+'
+dummies: []

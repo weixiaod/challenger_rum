@@ -1,0 +1,35 @@
+id: 001_unrate_spline6
+title: Unemployment spline with knot at 6%
+rationale: |
+  Lender risk pricing is convex in labor-market stress: below ~6% unemployment, credit
+  losses are driven mostly by idiosyncratic borrower events and APR is insensitive;
+  above ~6% (recessionary regime), expected defaults rise sharply and lenders reprice
+  aggressively, especially for weaker credit tiers. A piecewise-linear spline at 6%
+  lets the long-run unemployment pass-through steepen in stress while staying fully
+  interpretable (two slopes, one knot).
+change: 're-engineer unrate: level -> piecewise spline at knot 6.0 (below + above terms)'
+change_type: spline
+driver_changed: unrate
+parent: 000_champion
+features:
+- name: t2y
+  driver: t2y
+  transform: level
+  params: {}
+  expected_sign: '+'
+- name: unrate_below6
+  driver: unrate
+  transform: spline_below
+  params: {knot: 6.0}
+  expected_sign: '+'
+- name: unrate_above6
+  driver: unrate
+  transform: spline_above
+  params: {knot: 6.0}
+  expected_sign: '+'
+- name: bbb_spread
+  driver: bbb_spread
+  transform: level
+  params: {}
+  expected_sign: '+'
+dummies: []

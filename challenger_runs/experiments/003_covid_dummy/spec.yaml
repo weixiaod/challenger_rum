@@ -1,0 +1,35 @@
+id: 003_covid_dummy
+title: COVID-19 policy-distortion dummy (2020-03..2020-12)
+rationale: |
+  The March-December 2020 window combined an unprecedented unemployment spike (14.7%
+  driven by temporary layoffs, not credit deterioration), massive fiscal transfers, and
+  lender forbearance programs. APRs did not reprice to the level the macro drivers imply
+  because the unemployment signal was distorted by policy. An event dummy absorbs this
+  one-off distortion so driver betas are estimated on representative variation, rather
+  than letting one episode bias the long-run pass-through.
+change: 'add event dummy covid_2020 (2020-03..2020-12) to short-run equation'
+change_type: dummy
+driver_changed: null
+parent: 000_champion
+features:
+- name: t2y
+  driver: t2y
+  transform: level
+  params: {}
+  expected_sign: '+'
+- name: unrate
+  driver: unrate
+  transform: level
+  params: {}
+  expected_sign: '+'
+- name: bbb_spread
+  driver: bbb_spread
+  transform: level
+  params: {}
+  expected_sign: '+'
+dummies:
+- name: covid_2020
+  start: '2020-03'
+  end: '2020-12'
+  rationale: Temporary-layoff unemployment spike + stimulus/forbearance muted APR repricing.
+  expected_sign: any

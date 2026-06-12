@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# real data must never be committed — placeholder csv is allowed explicitly below
+challenger_runs/data/*
+!challenger_runs/data/placeholder_econs.csv
+
+.claude/settings.local.json

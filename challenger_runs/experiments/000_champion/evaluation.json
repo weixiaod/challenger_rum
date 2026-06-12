@@ -1,0 +1,81 @@
+{
+ "experiment": "000_champion",
+ "verdicts": {
+  "prime": {
+   "verdict": "PROMOTE",
+   "rmse": 0.12132808215775584,
+   "champion_rmse": null,
+   "delta_pct": null,
+   "dm_pvalue": null,
+   "gates": {
+    "ect_ok": true,
+    "ect_detail": "coef=-0.2311, p=0.0000",
+    "sign_ok": true,
+    "sign_failures": [],
+    "pass": true
+   },
+   "reasons": [
+    "initial champion"
+   ]
+  },
+  "nearprime": {
+   "verdict": "PROMOTE",
+   "rmse": 0.6544755273259987,
+   "champion_rmse": null,
+   "delta_pct": null,
+   "dm_pvalue": null,
+   "gates": {
+    "ect_ok": true,
+    "ect_detail": "coef=-0.1520, p=0.0000",
+    "sign_ok": true,
+    "sign_failures": [],
+    "pass": true
+   },
+   "reasons": [
+    "initial champion"
+   ]
+  },
+  "subprime": {
+   "verdict": "PROMOTE",
+   "rmse": 1.0094750215509682,
+   "champion_rmse": null,
+   "delta_pct": null,
+   "dm_pvalue": null,
+   "gates": {
+    "ect_ok": true,
+    "ect_detail": "coef=-0.1311, p=0.0000",
+    "sign_ok": true,
+    "sign_failures": [],
+    "pass": true
+   },
+   "reasons": [
+    "initial champion"
+   ]
+  }
+ },
+ "monotonicity": {
+  "ok": true,
+  "checks": [
+   {
+    "feature": "unrate",
+    "ok": true,
+    "betas": {
+     "prime": 0.0884,
+     "nearprime": 0.2734,
+     "subprime": 0.5401
+    },
+    "expected_order": "prime <= nearprime <= subprime"
+   },
+   {
+    "feature": "bbb_spread",
+    "ok": true,
+    "betas": {
+     "prime": 0.2998,
+     "nearprime": 0.4959,
+     "subprime": 0.885
+    },
+    "expected_order": "prime <= nearprime <= subprime"
+   }
+  ]
+ }
+}

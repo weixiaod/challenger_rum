@@ -1,0 +1,30 @@
+id: 000_champion
+title: Champion baseline — linear levels
+rationale: |
+  Production specification: auto loan APR is priced off the funding curve and credit risk.
+  The 2-year Treasury proxies funding cost for typical loan duration (+), the BBB spread
+  proxies the market price of credit risk passed through to borrowers (+), and the
+  unemployment rate proxies expected borrower default risk (+). All drivers enter linearly
+  in levels; the ECM error-correction term captures gradual repricing toward this long-run
+  relationship.
+change: baseline (re-implementation of production spec)
+change_type: baseline
+driver_changed: null
+parent: null
+features:
+- name: t2y
+  driver: t2y
+  transform: level
+  params: {}
+  expected_sign: '+'
+- name: unrate
+  driver: unrate
+  transform: level
+  params: {}
+  expected_sign: '+'
+- name: bbb_spread
+  driver: bbb_spread
+  transform: level
+  params: {}
+  expected_sign: '+'
+dummies: []

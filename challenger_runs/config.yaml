@@ -1,0 +1,41 @@
+# Challenger loop configuration
+data:
+  path: challenger_runs/data/placeholder_econs.csv   # swap for the real econ file
+  date_col: date
+  drivers: [t2y, unrate, bbb_spread]
+  segments:                       # segment name -> target APR column
+    prime: apr_prime
+    nearprime: apr_nearprime
+    subprime: apr_subprime
+
+model:
+  horizon: 12                     # months, dynamic forecast — always 12m
+  backtest_window: 120            # rolling fixed estimation window (months)
+  backtest_step: 3                # months between backtest origins
+
+gates:
+  ect_pvalue: 0.05                # ECT must be negative AND p < this
+  sign_check: true                # estimated long-run sign must match spec's expected_sign
+
+win:
+  metric: rmse_12m_path           # RMSE over all months of each dynamic 12m path
+  rule: any_improvement           # lower than segment champion => PROMOTE
+
+monotonicity:                     # warning only, never gates
+  # |long-run beta| expected non-decreasing in this segment order
+  segment_order: [prime, nearprime, subprime]
+  drivers: [unrate, bbb_spread]   # substring-matched against feature names
+
+loop:
+  budget: 10                      # max tries per session
+  patience: 5                     # stop after this many consecutive no-promotions
+
+paths:
+  runs_dir: challenger_runs
+  experiments_dir: challenger_runs/experiments
+  leaderboard_csv: challenger_runs/leaderboard.csv
+  leaderboard_md: challenger_runs/leaderboard.md
+  champions_json: challenger_runs/champions.json
+  champions_md: challenger_runs/CHAMPIONS.md
+  lessons_md: challenger_runs/LESSONS.md
+  dashboard_html: challenger_runs/trials_dashboard.html
